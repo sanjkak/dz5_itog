@@ -1,0 +1,81 @@
+import os
+import shutil
+import sys
+
+__autor__ = 'sanj'
+#мета данные
+def meta_data():
+   print(f'Автор программы: {__autor__}')
+
+#список папок
+def directory_sod():
+    directory = os.listdir()
+    folders = [item for item in directory if os.path.isdir(item)]
+#    return folders
+#    if __name__ == '__main__':
+#        print(list(folders))
+#    print(list(folders))
+    return folders
+
+
+#удаление папки
+def del_folders():
+    folders = directory_sod()
+    print(f'Список доступных папок, {directory_sod()}')
+    while True:
+        conteiner = input('Ввведите название папки, которую хотите удалить ')
+        if conteiner in directory_sod():
+            os.rmdir(conteiner)
+            directory_sod()
+            print(f'Папка {conteiner} успешно удалена')
+            break
+        else:
+            print('такой папки не существует')
+
+
+
+
+
+#создание папки
+def create_folder():
+    dir = input('Ведите название папки ')
+    os.mkdir(dir)
+    print(f'Папка с названием, {dir}, создана')
+    directory_sod()
+    pass
+
+#копирование папки
+def copy_folder():
+    print(f'Список доступных папок, {directory_sod()}')
+    copy_dirertori = input('Введите название папки, которую ходите скопировать ')
+    rename_folder = input('Введите новое название папки ')
+    shutil.copytree(copy_dirertori , rename_folder)
+    print(f'Папка с названием, {copy_dirertori}, успешно откопирована с именем {rename_folder}')
+
+
+#все объекты рабочей папки
+def see_folder():
+    print(f'Содержимое папки: {os.listdir()}')
+
+
+#список файлов
+def files_dir():
+    file = os.listdir()
+    files = [item for item in file if os.path.isfile(item)]
+    return files
+
+#Информация о системе
+def info_sys():
+    print(sys.platform)
+
+
+#Переход в другую директорию
+def other_dir():
+    print('Текущая директория', os.getcwd())
+    os.chdir('F:/5dzitog/55')
+    print('Текущая директория', os.getcwd())
+
+#Текущая папка
+
+def current_dir():
+    print('Текущая директория', os.getcwd())
