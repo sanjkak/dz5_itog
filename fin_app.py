@@ -66,29 +66,30 @@ def history(data):
 #Основная программа
 
 
-while True:
-    print('\n1. пополнение счета')
-    print('2. покупка')
-    print('3. история покупок')
-    print('4. выход \n')
+def banking():
+    while True:
+        print('\n1. пополнение счета')
+        print('2. покупка')
+        print('3. история покупок')
+        print('4. выход \n')
 
-    choice = input('Выберите пункт меню ')
-    if choice == '1':
-        summa = int(input('Введите сумму, на которую желаете пополнить баланс '))
-        print(f'Ваш баланс:, {balans(summa)}')
-        pass
-    elif choice == '2':
-        expense = int(input('Введите сумму, на которую желаете сделать покупку '))
-        purchase(expense)
+        choice = input('Выберите пункт меню ')
+        if choice == '1':
+            summa = int(input('Введите сумму, на которую желаете пополнить баланс '))
+            print(f'Ваш баланс: {balans(summa)}')
+            pass
+        elif choice == '2':
+            expense = int(input('Введите сумму, на которую желаете сделать покупку '))
+            purchase(expense)
 
-        pass
-    elif choice == '3':
-        history(purchases)
-        pass
-    elif choice == '4':
-        break
-    elif choice == '5':
-        print(f'Ваш баланс: {bank[0]}')
-        pass
-    else:
-        print('Неверный пункт меню \n')
+            pass
+        elif choice == '3':
+            history(purchases)
+            pass
+        elif choice == '4':
+            break
+        elif choice == '5':
+            print(f'Ваш баланс: {bank[0]}')
+            pass
+        else:
+            print('Неверный пункт меню \n')
