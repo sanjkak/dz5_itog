@@ -2,10 +2,10 @@ import os
 import shutil
 import sys
 
-__autor__ = 'sanj'
+__author__ = 'sanj'
 #мета данные
 def meta_data():
-   print(f'Автор программы: {__autor__}')
+   return f'Автор программы: {__author__}'
 
 #список папок
 def directory_sod():
@@ -19,18 +19,27 @@ def directory_sod():
 
 
 #удаление папки
-def del_folders():
+def del_folders(conteiner=None):
     folders = directory_sod()
     print(f'Список доступных папок, {directory_sod()}')
-    while True:
-        conteiner = input('Ввведите название папки, которую хотите удалить ')
-        if conteiner in directory_sod():
+    if conteiner is None:
+        while True:
+            conteiner = input('Введите название папки для удаления: ')
+            if conteiner in folders:
+                os.rmdir(conteiner)
+                directory_sod()
+                print(f'Папка {conteiner} успешно удалена')
+                break
+            else:
+                print('такой папки не существует')
+    else:
+        if conteiner in directory_sod():  # ✅ Проверяем актуальный список
             os.rmdir(conteiner)
-            directory_sod()
             print(f'Папка {conteiner} успешно удалена')
-            break
         else:
-            print('такой папки не существует')
+            print('Такой папки не существует')
+
+
 
 
 
@@ -57,7 +66,7 @@ def copy_folder():
 def see_folder():
     print(f'Содержимое папки: {os.listdir()}')
 
-
+#доработана
 #список файлов
 def files_dir():
     file = os.listdir()

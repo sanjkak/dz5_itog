@@ -40,7 +40,7 @@ while True:
         info_sys()
         pass
     elif choice_menu == '8':
-        meta_data()
+        print(meta_data())
         pass
     elif choice_menu == '9':
         victorina()
