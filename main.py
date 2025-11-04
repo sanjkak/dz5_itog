@@ -16,7 +16,9 @@ while True:
     print('10. Мой банковский счет')
     print('11. Перейти в другую директорию')
     print('12. Текущая папка')
-    print('13. Выход \n')
+    print('13. Записать содержимое папки в файл')
+    print('14. Прочитать содержимое файла с содержимым')
+    print('15. Выход \n')
 
     choice_menu = input('Выберите пункт меню ')
     if choice_menu == '1':
@@ -55,6 +57,12 @@ while True:
         current_dir()
         pass
     elif choice_menu == '13':
+        save_soderjimogo()
+        pass
+    elif choice_menu == '14':
+        reed_txt()
+        pass
+    elif choice_menu == '15':
         break
     else:
         print('Неверный пункт меню \n')

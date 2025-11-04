@@ -1,0 +1,2 @@
+files:['.gitignore', 'balans.json', 'balans.txt', 'fin_app.py', 'funktions.py', 'LICENSE', 'listdir.txt', 'main.py', 'myy.py', 'pesok.py', 'purchare.json', 'test_filemanager.py', 'test_python.py', 'victory_bornday.py']
+dirs:['.git', '.idea', '.pytest_cache', '3344', '45', '55', 'new_folder', 's2', 'sanjqq', '__pycache__']
