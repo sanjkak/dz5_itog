@@ -1,0 +1,2 @@
+files:['listdir.txt']
+dirs:['3232']

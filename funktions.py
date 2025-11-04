@@ -2,6 +2,9 @@ import os
 import shutil
 import sys
 
+
+FILE_SEE_FOLDER = 'listdir.txt'
+
 __author__ = 'sanj'
 #мета данные
 def meta_data():
@@ -88,3 +91,18 @@ def other_dir():
 
 def current_dir():
     print('Текущая директория', os.getcwd())
+
+
+def save_soderjimogo():
+    with open(FILE_SEE_FOLDER, 'w') as f:
+        files = files_dir()
+        dirs = directory_sod()
+        f.write(f"files:{files}\n")
+        f.write(f"dirs:{dirs}")
+
+#Прочитать содержимое папки из файла
+def reed_txt():
+    with open(FILE_SEE_FOLDER, 'r') as f:
+        # прочитать все данные
+        result = f.read()
+        print(result)
