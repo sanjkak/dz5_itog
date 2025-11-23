@@ -6,7 +6,16 @@ import sys
 FILE_SEE_FOLDER = 'listdir.txt'
 
 __author__ = 'sanj'
+
+def sep(f):
+    def inner():
+        print('*' * 10)
+        result = f()
+        return result
+    return inner
+
 #мета данные
+@sep
 def meta_data():
    return f'Автор программы: {__author__}'
 
@@ -27,20 +36,40 @@ def del_folders(conteiner=None):
     print(f'Список доступных папок, {directory_sod()}')
     if conteiner is None:
         while True:
-            conteiner = input('Введите название папки для удаления: ')
-            if conteiner in folders:
-                os.rmdir(conteiner)
-                directory_sod()
-                print(f'Папка {conteiner} успешно удалена')
-                break
-            else:
-                print('такой папки не существует')
+            try:
+                conteiner = input('Введите название папки для удаления: ')
+                if conteiner in folders:
+                    os.rmdir(conteiner)
+                    directory_sod()
+                    print(f'Папка {conteiner} успешно удалена')
+                    break
+                else:
+                    print('такой папки не существует')
+            except:
+                print('Папка не пустая. Нельзя удалить')
+            # conteiner = input('Введите название папки для удаления: ')
+            # if conteiner in folders:
+            #     os.rmdir(conteiner)
+            #     directory_sod()
+            #     print(f'Папка {conteiner} успешно удалена')
+            #     break
+            # else:
+            #     print('такой папки не существует')
+
     else:
-        if conteiner in directory_sod():  # ✅ Проверяем актуальный список
-            os.rmdir(conteiner)
-            print(f'Папка {conteiner} успешно удалена')
-        else:
-            print('Такой папки не существует')
+        # if conteiner in directory_sod():  # ✅ Проверяем актуальный список
+        #     os.rmdir(conteiner)
+        #     print(f'Папка {conteiner} успешно удалена')
+        # else:
+        #     print('Такой папки не существует')
+        try:
+            if conteiner in directory_sod():  # ✅ Проверяем актуальный список
+                os.rmdir(conteiner)
+                print(f'Папка {conteiner} успешно удалена')
+            else:
+                print('Такой папки не существует')
+        except:
+            print('Папка не пустая. Нельзяудалить')
 
 
 
@@ -77,6 +106,7 @@ def files_dir():
     return files
 
 #Информация о системе
+@sep
 def info_sys():
     print(sys.platform)
 
